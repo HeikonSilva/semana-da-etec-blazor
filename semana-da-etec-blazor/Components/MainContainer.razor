@@ -1,0 +1,16 @@
+﻿<div class="border border-l-0 dark:border-zinc-500 rounded-r-lg w-4/5 h-full bg-zinc-800 flex flex-col">
+    <div class="w-full h-14 bg-zinc-700 border-b flex items-center pl-4 rounded-tr-lg">
+        <h1 class="dark:text-zinc-100 font-bold">@MainContentTitle</h1>
+    </div>
+    <div class="h-full overflow-y-auto text-zinc-300">
+        @MainContentBody
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public RenderFragment MainContentBody { get; set; }
+
+    [Parameter]
+    public RenderFragment MainContentTitle { get; set; }
+}

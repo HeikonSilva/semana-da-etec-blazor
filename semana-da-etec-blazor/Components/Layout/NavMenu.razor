@@ -1,0 +1,24 @@
+﻿<nav
+  class="border dark:border-r-black dark:border-zinc-500 rounded-l-lg w-1/5 h-full bg-zinc-800/70 backdrop-blur-3xl border-r flex flex-col p-4"
+>
+  <div class="space-y-1">
+    <span class="text-xs font-semibold dark:text-zinc-500">
+      Principal
+    </span>
+    <NavLink
+      href="/"
+      class="h-8 rounded-md flex flex-row px-3 gap-3 items-center"
+      ActiveClass="dark:bg-zinc-400/20"
+      Match="NavLinkMatch.All"
+    >
+      <span class="dark:text-zinc-100 font-semibold text-sm">Produtos</span>
+    </NavLink>
+    <NavLink 
+      href="vendas"
+      class="h-8 rounded-md flex flex-row px-3 gap-3 items-center"
+      ActiveClass="dark:bg-zinc-400/20"
+      Match="NavLinkMatch.Prefix">
+      <span class="dark:text-zinc-100 font-semibold text-sm">Vendas</span>
+    </NavLink>
+  </div>
+</nav>
