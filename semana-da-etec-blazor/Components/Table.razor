@@ -1,0 +1,40 @@
+@typeparam TItem
+
+<table class="w-full">
+  <thead>
+    <tr class="border-b border-t">
+      @if (Header != null)
+      {
+          @Header
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @if (Items != null)
+    {
+      foreach (var item in Items)
+      {
+        <tr>
+          @if (RowTemplate != null)
+          {
+            @RowTemplate(item)
+          }
+          else
+          {
+            <td>@item?.ToString()</td>
+          }
+        </tr>
+      }
+    }
+    else
+    {
+      <tr><td colspan="99">Carregando...</td></tr>
+    }
+  </tbody>
+</table>
+
+@code {
+  [Parameter] public IEnumerable<TItem> Items { get; set; }
+  [Parameter] public RenderFragment Header { get; set; }
+  [Parameter] public RenderFragment<TItem> RowTemplate { get; set; }
+}

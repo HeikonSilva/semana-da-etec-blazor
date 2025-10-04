@@ -1,0 +1,30 @@
+﻿@page "/"
+@using SemanaDaEtecBlazor.Models
+@using Microsoft.EntityFrameworkCore
+@inject SemanaDaEtecBlazor.Data.AppDbContext Db
+
+<MainContainer>
+    <MainContentTitle>Produtos</MainContentTitle>
+    <MainContentBody>
+        <Table TItem="Product" Items="products">
+            <Header>
+                <th class="text-left">Nome</th>
+                <th class="text-left">Preço</th>
+                <th class="text-left">Estoque</th>
+            </Header>
+            <RowTemplate Context="p">
+                <td>@p.Name</td>
+                <td>@p.Price.ToString("C")</td>
+                <td>@p.QuantityInStock</td>
+            </RowTemplate>
+        </Table>
+    </MainContentBody>
+</MainContainer>
+
+@code {
+  private List<Product> products;
+  protected override async Task OnInitializedAsync()
+  {
+    products = await Db.Products.ToListAsync();
+  }
+}

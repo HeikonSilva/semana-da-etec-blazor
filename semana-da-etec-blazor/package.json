@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "css:dev": "pnpx @tailwindcss/cli -i ./wwwroot/css/input.css -o ./wwwroot/css/output.css --watch"
+  },
+  "dependencies": {
+    "tailwindcss": "^4.1.14",
+    "@tailwindcss/cli": "^4.1.14"
+  }
+}
